@@ -65,7 +65,7 @@ export const PL02_piiKeys: Rule = (plan) =>
         code: "PL-02",
         severity: "block" as const,
         event: e.name,
-        message: `Property '${f.key}' identifies a person or an order. Sealmetrics is cookieless because no event carries identifiers.`,
+        message: `Property '${f.key}' identifies a person or an order. Do not send it: Sealmetrics events must not carry data that identifies a person or an order.`,
         fix: `Remove '${f.key}'. To avoid counting a purchase twice, key a sessionStorage flag on the order id in the browser without sending it.`,
       })),
   );
