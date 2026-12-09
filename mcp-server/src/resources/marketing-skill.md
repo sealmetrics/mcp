@@ -82,7 +82,7 @@ Use markdown tables and inline ASCII bar charts (see Chart conventions). No imag
 
 Before any channel or campaign reading, the report must include this disclaimer **once**, in the user's language:
 
-> SealMetrics uses **last non-direct click, cookieless attribution** measured server-side. Numbers will *not* match GA4 (which uses data-driven attribution and depends on consent) or ad platform dashboards (which use platform-side click/view attribution). When the user compares numbers across tools, this is the most common reason they differ.
+> SealMetrics uses **last-click attribution within the session**, cookieless: a conversion is credited to the traffic source of the session in which it happens, with no look-back to earlier visits. Numbers will *not* match GA4 (which uses data-driven attribution and depends on consent) or ad platform dashboards (which use platform-side click/view attribution). When the user compares numbers across tools, this is the most common reason they differ.
 
 This single sentence prevents 80% of "but my Google Ads dashboard says..." follow-ups.
 
@@ -197,7 +197,7 @@ youtube_awareness   |      910 |     2 |    0.2%   | €180     | Reconsider
 
 - A brand campaign converting at 5%+ while generic search converts at <1% is normal — but if generic search is *most of the spend*, it's likely cannibalizing brand or buying low-intent clicks.
 - A retargeting campaign with worse conversion rate than cold traffic = audience exhaustion or creative fatigue.
-- An awareness campaign should be judged by its **assisted** effect (lift in direct + organic-brand in the following weeks), not its direct conversion rate. SealMetrics is last non-direct click — flag this caveat to the user before they kill an awareness campaign on a single-touch reading.
+- An awareness campaign should be judged by its **assisted** effect (lift in direct + organic-brand in the following weeks), not its direct conversion rate. SealMetrics credits each conversion to the source of the session in which it happens, so earlier visits from an awareness campaign get no credit — flag this caveat to the user before they kill an awareness campaign on a single-touch reading.
 
 **Sub-step 2d — Search terms (organic + paid)**
 
@@ -487,7 +487,7 @@ Cap at 7 actions. More than that and the CMO does none of them.
 - **Do not resolve dates in UTC or with the server clock.** Pass a valid `period` preset (`30d`, `7d`, `last_month`, `this_year`, …) and let SealMetrics resolve it in the account timezone. Do **not** invent forms like `last_30_days`.
 - **Do not compare SealMetrics numbers head-to-head with GA4 or ad platforms.** Different attribution models, different consent assumptions. State this when the user mentions another tool.
 - **Do not dump every breakdown.** The CMO does not want 14 tables. Show only the breakdowns that explain the macro change or recommend an action.
-- **Do not recommend killing an awareness or top-of-funnel campaign on direct-conversion data alone.** Note the last non-direct-click attribution caveat and suggest a multi-week assisted-effect read.
+- **Do not recommend killing an awareness or top-of-funnel campaign on direct-conversion data alone.** Note that SealMetrics attribution is last click within the session (earlier visits get no credit) and suggest a multi-week assisted-effect read.
 - **Do not declare causation from one period of data.** Use language like "the most likely explanation," "consistent with," "candidate causes." Reserve "caused" for cases where the user already confirmed the timeline (e.g. "we paused the campaign on the 10th").
 - **Do not skip the bot/agent section because it's beta.** When the tools are available, surface it with the disclaimer. Ignoring traffic quality is how marketers fool themselves.
 - **Do not assume segments or custom properties exist.** Probe with `list_segments` / `list_property_keys`. If empty, invite setup — don't fabricate.
@@ -504,7 +504,7 @@ Use this skeleton, in the user's language. Fill it with real numbers and finding
 # Marketing report — {site name}
 **Period**: {dates in account timezone}
 **Comparison**: prior period {dates} · YoY {dates if available}
-**Attribution**: SealMetrics last non-direct click, cookieless (numbers may differ from GA4 or ad platforms).
+**Attribution**: SealMetrics last click within the session, cookieless (numbers may differ from GA4 or ad platforms).
 
 ## TL;DR
 - 3 to 5 bullets. Headline finding, headline action, headline caveat.
@@ -559,7 +559,7 @@ A 3-5 sentence causal narrative tying the sections together. State confidence an
 - **Microconversion**: an in-session intent signal short of full conversion (pricing view, scroll depth, CTA click).
 - **Engaged session**: a session with more than one pageview (microconversions do not count toward engagement).
 - **Bounce rate**: `(entrances − engaged entrances) / entrances`. SealMetrics computes bounce, not engagement rate.
-- **Last non-direct click**: attribution model that credits the last channel before conversion that is not a direct visit.
+- **Last click (within the session)**: attribution model that credits a conversion to the traffic source of the session in which it happens. It does not look back at earlier visits; a new visit with no referrer counts as direct.
 - **Cookieless**: no cookies and nothing stored in the browser; the session identifier is re-keyed daily on the server and cannot be linked across days. Designed to need no cookie banner (the exemption depends on the configuration and on each authority).
 - **Content group**: a logical grouping of pages (e.g. `product`, `blog`, `pricing`) configured at the site level.
 - **Segment**: a saved cohort defined by behavior or properties (e.g. "logged-in users").
