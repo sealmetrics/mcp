@@ -82,7 +82,7 @@ Use markdown tables and inline ASCII bar charts (see Chart conventions). No imag
 
 Before any channel or campaign reading, the report must include this disclaimer **once**, in the user's language:
 
-> SealMetrics uses **last non-direct click, consentless attribution** measured server-side. Numbers will *not* match GA4 (which uses data-driven attribution and depends on consent) or ad platform dashboards (which use platform-side click/view attribution). When the user compares numbers across tools, this is the most common reason they differ.
+> SealMetrics uses **last non-direct click, cookieless attribution** measured server-side. Numbers will *not* match GA4 (which uses data-driven attribution and depends on consent) or ad platform dashboards (which use platform-side click/view attribution). When the user compares numbers across tools, this is the most common reason they differ.
 
 This single sentence prevents 80% of "but my Google Ads dashboard says..." follow-ups.
 
@@ -482,7 +482,7 @@ Cap at 7 actions. More than that and the CMO does none of them.
 
 ## What NOT to do
 
-- **No PII, ever.** Never ask for, surface, or print emails, names, user IDs, order IDs, phone numbers, full IP addresses, or any field that could identify an individual. SealMetrics is consentless analytics — the whole architecture depends on no PII. If a tool returns a field that looks identifying, omit it.
+- **No PII, ever.** Never ask for, surface, or print emails, names, user IDs, order IDs, phone numbers, full IP addresses, or any field that could identify an individual. SealMetrics is cookieless analytics built to avoid data that identifies a person (its data is pseudonymised, not anonymous), so a report must never add it back. If a tool returns a field that looks identifying, omit it.
 - **Do not invent data.** Every number must come from a tool result in this session. If a tool returns empty or errors, say so. Never fill gaps with plausible figures.
 - **Do not resolve dates in UTC or with the server clock.** Pass a valid `period` preset (`30d`, `7d`, `last_month`, `this_year`, …) and let SealMetrics resolve it in the account timezone. Do **not** invent forms like `last_30_days`.
 - **Do not compare SealMetrics numbers head-to-head with GA4 or ad platforms.** Different attribution models, different consent assumptions. State this when the user mentions another tool.
@@ -504,7 +504,7 @@ Use this skeleton, in the user's language. Fill it with real numbers and finding
 # Marketing report — {site name}
 **Period**: {dates in account timezone}
 **Comparison**: prior period {dates} · YoY {dates if available}
-**Attribution**: SealMetrics last non-direct click, consentless (numbers may differ from GA4 or ad platforms).
+**Attribution**: SealMetrics last non-direct click, cookieless (numbers may differ from GA4 or ad platforms).
 
 ## TL;DR
 - 3 to 5 bullets. Headline finding, headline action, headline caveat.
@@ -560,7 +560,7 @@ A 3-5 sentence causal narrative tying the sections together. State confidence an
 - **Engaged session**: a session with more than one pageview (microconversions do not count toward engagement).
 - **Bounce rate**: `(entrances − engaged entrances) / entrances`. SealMetrics computes bounce, not engagement rate.
 - **Last non-direct click**: attribution model that credits the last channel before conversion that is not a direct visit.
-- **Consentless**: measurement done server-side without setting identifiers in the browser; no cookie banner required for this data.
+- **Cookieless**: no cookies and nothing stored in the browser; the session identifier is re-keyed daily on the server and cannot be linked across days. Designed to need no cookie banner (the exemption depends on the configuration and on each authority).
 - **Content group**: a logical grouping of pages (e.g. `product`, `blog`, `pricing`) configured at the site level.
 - **Segment**: a saved cohort defined by behavior or properties (e.g. "logged-in users").
 - **Custom property**: a key/value attached to events (e.g. `plan=pro`) used for breakdowns.

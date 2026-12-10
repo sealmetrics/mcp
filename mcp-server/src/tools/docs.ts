@@ -191,7 +191,7 @@ export const searchDocsTool: ToolDef = {
     "Search the official SealMetrics documentation (docs.sealmetrics.com), fetched live. " +
     "Covers tracker installation (WordPress, WooCommerce, Shopify, Magento, PrestaShop, Google Tag Manager, " +
     "React/Next.js/Vue SPAs), conversion and microconversion tracking, UTM/campaign tagging, report and metric " +
-    "definitions, API usage, account settings, and privacy/GDPR/consentless questions. " +
+    "definitions, API usage, account settings, and privacy/GDPR/cookieless questions. " +
     "Returns matching pages with title, path and description.",
   inputSchema: {
     type: "object" as const,
